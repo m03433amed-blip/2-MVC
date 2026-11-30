@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Plan>
+﻿@model IEnumerable<PlanViewModel>
 @{
     ViewData["Title"] = "Plans";
 }
@@ -37,16 +37,16 @@
                             <div class="card-r plan-card">
                                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
                                       <h2 class="plan-name">@plan.Name</h2>
-                                    <span class="badge-r @(plan.IsActivity ? "badge-ok" : "badge-mute")">@(plan.IsActivity ? "Active" : "InActive")</span> 
+                        <span class="badge-r @(plan.IsActive ? "badge-ok" : "badge-mute")">@(plan.IsActive ? "Active" : "InActive")</span>
                                 </div>
                                 <!-- BACKEND: Price formatted with thousands separator (1,800 not 1800.00) -->
                                 <div class="plan-price">@plan.Price.ToString("N0")<small>EGP</small></div>
                                 <div class="plan-meta"><i class="bi bi-calendar-range"></i> @plan.DurationDays days</div>
                                 <p class="plan-desc">@plan.Description.</p>
                                 <div class="card-foot">
-                                        @if (plan.IsActivity)
+                        @if (plan.IsActive)
                                         {
-                                             <a class="btn-r btn-outline-r btn-sm-r" asp-controller="Plan" asp-action="Edit" asp-route-id="@plan.ID"><i class="bi bi-pencil"></i> Edit</a>
+                                             <a class="btn-r btn-outline-r btn-sm-r" asp-controller="Plan" asp-action="Edit" asp-route-id="@plan.Id"><i class="bi bi-pencil"></i> Edit</a>
                                     <form action="#" method="post" style="flex:1;display:flex" data-confirm="Deactivate @plan.Name? It won't be available for new memberships.">
                                         <button type="submit" class="btn-r btn-soft-danger btn-sm-r" style="flex:1"><i class="bi bi-pause-circle"></i> Deactivate</button>
                                     </form>
