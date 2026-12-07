@@ -32,7 +32,7 @@ namespace Gym_Project.Services.Classes
         public async Task<MemberDetailsViewModel> GetMemberDetailsAsync(int id, CancellationToken ct = default)
         {
             var member = await memberRepo.GetByIdAsync(id , ct);
-            if (members is null) return null;
+            if (member is null) return null;
 
             var memberVM = new MemberDetailsViewModel()
             {

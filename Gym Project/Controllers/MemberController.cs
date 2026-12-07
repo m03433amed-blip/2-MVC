@@ -26,7 +26,7 @@ namespace Gym_Project.Controllers
             if (result is null) 
             { 
                 TempData["ErrorMessage"] = "Member Not Found";
-                return RedirectToAction(nameof(Index))
+                return RedirectToAction(nameof(Index));
             }
             return View(result);
 
