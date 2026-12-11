@@ -19,6 +19,7 @@ namespace Gym_Project.Controllers
             return View(result);
         }
         #endregion
+
         #region GetMemberDetails
         public async Task<IActionResult> Details(int id , CancellationToken ct = default)
         {
@@ -30,6 +31,15 @@ namespace Gym_Project.Controllers
             }
             return View(result);
 
+        }
+        #endregion
+
+        #region Create Member 
+        // Show Member Registration Form 
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
         }
         #endregion
     }
