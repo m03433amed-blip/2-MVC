@@ -9,15 +9,19 @@ namespace Gym_Project.Services.Classes
     public class MemberService : IMemberService
     {
         private readonly IMapper mapper;
+        private readonly IMembershipRepository membershipRepo;
 
         public IMemberRepository memberRepo { get; }
 
 
         // Inject Auto Mapper From Container
-        public MemberService(IMemberRepository memberRepo , IMapper mapper)
+        public MemberService(IMemberRepository memberRepo 
+                           , IMapper mapper
+                           , IMembershipRepository membershipRepo)
         {
             this.memberRepo = memberRepo;
             this.mapper = mapper;
+            this.membershipRepo = membershipRepo;
         }
 
 
@@ -87,6 +91,18 @@ namespace Gym_Project.Services.Classes
              mapper.Map(updateMember, member);
 
             return await memberRepo.UpdateAsync(ct) > 0;
+        }
+
+        public async Task<bool> DeleteMemberAsync(int id, CancellationToken ct = default)
+        {
+            var member = await memberRepo.GetFirstOrDefault(M => M.ID == id, ct:ct);
+
+            if(member is null) return false;
+
+            var flag = await membershipRepo.AnyAsync(M => M.MemberId == id && M.EndDate > DateTime.Now , ct);
+
+            if(flag) return false;
+            return await memberRepo.DeleteAsync(member,ct) > 0;
         }
     }
 }

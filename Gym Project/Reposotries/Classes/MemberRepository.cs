@@ -26,6 +26,12 @@ namespace Gym_Project.Reposotries.Classes
             return  await dbContext.Members.AnyAsync(exp, ct);
         }
 
+        public async Task<int> DeleteAsync(Member member, CancellationToken ct = default)
+        {
+           dbContext.Members.Remove(member);
+            return await SaveAsync(ct);
+        }
+
         public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
         {
             return await dbContext.Members.AsNoTracking().ToListAsync(ct);

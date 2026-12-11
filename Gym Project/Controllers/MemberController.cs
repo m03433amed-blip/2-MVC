@@ -1,5 +1,4 @@
-﻿using Gym_Project.Services.Classes;
-using Gym_Project.Services.Interfaces;
+﻿using Gym_Project.Services.Interfaces;
 using Gym_Project.ViewModel.Member;
 using Microsoft.AspNetCore.Mvc;
 
@@ -102,6 +101,24 @@ namespace Gym_Project.Controllers
                 return RedirectToAction(nameof(Index));
             }
             return View(memberVM);
+        }
+
+
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed (int id , CancellationToken ct = default)
+        {
+            var result = await memberService.DeleteMemberAsync(id, ct);
+            if(result)
+            {
+                TempData["SuccessMessage"] = "Member deleted Successfuly";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Cannot Delete this member";
+
+            }
+            return RedirectToAction(nameof(Index));
         }
         #endregion
     }

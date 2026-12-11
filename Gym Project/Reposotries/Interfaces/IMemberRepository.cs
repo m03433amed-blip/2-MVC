@@ -14,5 +14,7 @@ namespace Gym_Project.Reposotries.Interfaces
 
         Task<bool> AnyAsync(Expression<Func<Member,bool>> exp,CancellationToken ct = default);
         Task<Member?> GetFirstOrDefault(Expression<Func<Member, bool>> exp, CancellationToken ct = default);
+
+        Task<int> DeleteAsync(Member member, CancellationToken ct = default);
     }
 }
