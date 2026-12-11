@@ -23,6 +23,11 @@ namespace Gym_Project.Services.Profiles
                     Country = S.City,
                     Street = S.Street
                 }));
+            CreateMap<Member,UpdateMemberViewModel>()
+                .ForMember(D => D.Phone , opt=> opt.MapFrom(s=>s.PhoneNumber))
+                .ForMember(D=> D.BuildingNumber , opt=>opt.MapFrom(s=>s.Address.BuildingNumber))
+                .ForMember(D => D.City, opt => opt.MapFrom(s => s.Address.Country))
+                .ForMember(D => D.Street, opt => opt.MapFrom(s => s.Address.Street));
 
                 // forMember => dist , opt , source
         }

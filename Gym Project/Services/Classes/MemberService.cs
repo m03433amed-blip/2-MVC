@@ -61,5 +61,16 @@ namespace Gym_Project.Services.Classes
             var result = await memberRepo.AddAsync(member, ct) > 0;
             return result;
         }
+
+        public async Task<UpdateMemberViewModel> GetMemberToUpdateAsync(int id, CancellationToken ct = default)
+        {
+            var member = await memberRepo.GetFirstOrDefault(M=> M.ID == id , ct:ct);
+            if (member is null)
+                return null;
+
+            var MemVM = mapper.Map<UpdateMemberViewModel>(member);
+
+            return MemVM;
+        }
     }
 }

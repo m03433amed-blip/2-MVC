@@ -36,6 +36,11 @@ namespace Gym_Project.Reposotries.Classes
             return await dbContext.Members.FindAsync(id, ct);
         }
 
+        public async Task<Member?> GetFirstOrDefault(Expression<Func<Member, bool>> exp, CancellationToken ct = default)
+        {
+           return await dbContext.Members.FirstOrDefaultAsync(exp, ct);
+        }
+
         private async Task<int> SaveAsync(CancellationToken ct = default)
         {
             try
