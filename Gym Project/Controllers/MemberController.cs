@@ -60,6 +60,7 @@ namespace Gym_Project.Controllers
             return RedirectToAction(nameof(Index));
         }
         #endregion
+
         #region Update member
         [HttpGet]
         public async Task<IActionResult> Edit(int id , CancellationToken ct = default)
@@ -87,6 +88,20 @@ namespace Gym_Project.Controllers
             }
             TempData["SuccessMessage"] = "Member Updated Successfuly";
             return RedirectToAction(nameof(Index));
+        }
+        #endregion
+
+        #region Delete member
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id , CancellationToken ct = default)
+        {
+            var memberVM = await memberService.GetMemberDetailsAsync(id,ct);
+            if (memberVM is null)
+            {
+                TempData["ErrorMessage"] = "Member not found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(memberVM);
         }
         #endregion
     }
