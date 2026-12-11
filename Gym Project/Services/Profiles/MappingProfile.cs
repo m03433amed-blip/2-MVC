@@ -29,6 +29,17 @@ namespace Gym_Project.Services.Profiles
                 .ForMember(D => D.City, opt => opt.MapFrom(s => s.Address.Country))
                 .ForMember(D => D.Street, opt => opt.MapFrom(s => s.Address.Street));
 
+
+            CreateMap<UpdateMemberViewModel, Member>()
+                .ForMember(D => D.PhoneNumber, opt => opt.MapFrom(S => S.Phone))
+                .ForMember(D => D.Name, opt => opt.Ignore())
+                .AfterMap((S, D) =>
+                {
+                    D.Address.BuildingNumber = S.BuildingNumber;
+                    D.Address.Country = S.City;
+                    D.Address.Street = S.Street;
+                    D.UodatedAt = DateTime.Now;
+                });
                 // forMember => dist , opt , source
         }
     }

@@ -41,6 +41,11 @@ namespace Gym_Project.Reposotries.Classes
            return await dbContext.Members.FirstOrDefaultAsync(exp, ct);
         }
 
+        public Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            return SaveAsync(ct);
+        }
+
         private async Task<int> SaveAsync(CancellationToken ct = default)
         {
             try

@@ -72,5 +72,21 @@ namespace Gym_Project.Services.Classes
 
             return MemVM;
         }
+
+        public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel updateMember, CancellationToken ct = default)
+        {
+           var member = await memberRepo.GetFirstOrDefault(M=> M.ID == id , ct:ct);
+            if (member is null) return false;
+
+            if(await memberRepo.AnyAsync(M => M.Email == updateMember.Email && M.ID != id))
+                return false;
+            if (await memberRepo.AnyAsync(M => M.PhoneNumber == updateMember.Phone && M.ID != id))
+                return false;
+
+
+             mapper.Map(updateMember, member);
+
+            return await memberRepo.UpdateAsync(ct) > 0;
+        }
     }
 }
