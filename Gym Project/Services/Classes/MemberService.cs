@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Gym_Project.Entities;
 using Gym_Project.Reposotries.Interfaces;
 using Gym_Project.Services.Interfaces;
 using Gym_Project.ViewModel.Member;
@@ -46,6 +47,19 @@ namespace Gym_Project.Services.Classes
                 Address = $"{member.Address.BuildingNumber} - {member.Address.Street} - {member.Address.Country}"
             };
             return memberVM;
+        }
+
+        public async Task<bool> AddAsync(CreateMemberViewModel createMember, CancellationToken ct = default)
+        {
+            if (await memberRepo.AnyAsync(M => M.Email == createMember.Email))
+                return false;
+            if (await memberRepo.AnyAsync(M => M.PhoneNumber == createMember.Phone))
+                return false;
+
+           var member = mapper.Map<Member>(createMember);
+
+            var result = await memberRepo.AddAsync(member, ct) > 0;
+            return result;
         }
     }
 }

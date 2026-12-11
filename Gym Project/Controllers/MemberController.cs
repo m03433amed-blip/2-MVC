@@ -1,5 +1,6 @@
 ﻿using Gym_Project.Services.Classes;
 using Gym_Project.Services.Interfaces;
+using Gym_Project.ViewModel.Member;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Gym_Project.Controllers
@@ -40,6 +41,23 @@ namespace Gym_Project.Controllers
         public IActionResult Create()
         {
             return View();
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateMemberViewModel newMember , CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid)
+                return View(newMember);
+                        
+            var result = await memberService.AddAsync(newMember , ct);
+            if (!result)
+            {
+                ModelState.AddModelError(string.Empty , "Failed to create member");
+                return View(newMember);
+            }
+            TempData["SuccessMessage"] = "Member Created Successfully";
+            return RedirectToAction(nameof(Index));
         }
         #endregion
     }

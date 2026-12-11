@@ -6,5 +6,7 @@ namespace Gym_Project.Services.Interfaces
     {
         Task<IEnumerable<MemberViewModel>> GetAllMemberAsync(CancellationToken ct = default);
         Task<MemberDetailsViewModel> GetMemberDetailsAsync(int id, CancellationToken ct = default);
+
+        Task<bool> AddAsync(CreateMemberViewModel createMember , CancellationToken ct = default);
     }
 }
