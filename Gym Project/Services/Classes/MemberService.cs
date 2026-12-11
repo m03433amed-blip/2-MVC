@@ -1,4 +1,5 @@
-﻿using Gym_Project.Reposotries.Interfaces;
+﻿using AutoMapper;
+using Gym_Project.Reposotries.Interfaces;
 using Gym_Project.Services.Interfaces;
 using Gym_Project.ViewModel.Member;
 
@@ -6,11 +7,16 @@ namespace Gym_Project.Services.Classes
 {
     public class MemberService : IMemberService
     {
+        private readonly IMapper mapper;
+
         public IMemberRepository memberRepo { get; }
 
-        public MemberService(IMemberRepository memberRepo)
+
+        // Inject Auto Mapper From Container
+        public MemberService(IMemberRepository memberRepo , IMapper mapper)
         {
             this.memberRepo = memberRepo;
+            this.mapper = mapper;
         }
 
 
@@ -18,14 +24,9 @@ namespace Gym_Project.Services.Classes
         {
             var members = await memberRepo.GetAllAsync(ct);
 
-            var memberVM = members.Select(M => new MemberViewModel()
-            {
-                Id = M.ID,
-                Name = M.Name,
-                Email = M.Email,
-                Phone = M.PhoneNumber,
-                Gender = M.Gender.ToString()
-            });
+            // Auto Mapping  => source , Distination , Options
+            var memberVM = mapper.Map<IEnumerable<MemberViewModel>>(members);
+
             return memberVM;
         }
 

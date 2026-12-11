@@ -3,6 +3,7 @@ using Gym_Project.Reposotries.Classes;
 using Gym_Project.Reposotries.Interfaces;
 using Gym_Project.Services.Classes;
 using Gym_Project.Services.Interfaces;
+using Gym_Project.Services.Profiles;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gym_Project
@@ -29,7 +30,10 @@ namespace Gym_Project
 
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
-
+            builder.Services.AddAutoMapper(opt =>
+            {
+                opt.AddProfile(new MappingProfile());
+            });
 
             var app = builder.Build();
 
