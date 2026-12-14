@@ -1,4 +1,5 @@
 using Gym_Project.Contexts;
+using Gym_Project.DataSeeding;
 using Gym_Project.Reposotries.Classes;
 using Gym_Project.Reposotries.Interfaces;
 using Gym_Project.Services.Classes;
@@ -10,7 +11,7 @@ namespace Gym_Project
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -36,6 +37,8 @@ namespace Gym_Project
             });
 
             var app = builder.Build();
+
+            await app.MigrateAndSeed();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
