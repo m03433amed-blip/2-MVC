@@ -9,15 +9,15 @@ namespace Gym_Project.Services.Classes
     public class MemberService : IMemberService
     {
         private readonly IMapper mapper;
-        private readonly IMembershipRepository membershipRepo;
+        private readonly IGenericRepository<Membership> membershipRepo;
 
-        public IMemberRepository memberRepo { get; }
+        public IGenericRepository<Member> memberRepo { get; }
 
 
         // Inject Auto Mapper From Container
-        public MemberService(IMemberRepository memberRepo 
+        public MemberService(IGenericRepository<Member> memberRepo 
                            , IMapper mapper
-                           , IMembershipRepository membershipRepo)
+                           , IGenericRepository<Membership> membershipRepo)
         {
             this.memberRepo = memberRepo;
             this.mapper = mapper;

@@ -26,7 +26,7 @@ namespace Gym_Project
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
-
+            builder.Services.AddScoped(typeof(IGenericRepository<>) , typeof(GenericRepository<>));
 
 
             builder.Services.AddScoped<IPlanService, PlanService>();
