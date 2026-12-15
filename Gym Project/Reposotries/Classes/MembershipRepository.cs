@@ -14,6 +14,13 @@ namespace Gym_Project.Reposotries.Classes
         {
             this.dbContext = dbContext;
         }
-        
+
+        public async Task<IEnumerable<Membership>> GetAllMembershipsWithMemberAndPlanAsync(Expression<Func<Membership, bool>>? exp = null, CancellationToken ct = default)
+        {
+            return exp is null ?
+                await dbContext.Memberships.Include(M => M.Member).Include(P => P.Plan).ToListAsync(ct)
+                :
+                await dbContext.Memberships.Include(M => M.Member).Include(P => P.Plan).Where(exp).ToListAsync(ct);
+        }
     }
 }
